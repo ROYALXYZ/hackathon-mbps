@@ -20,7 +20,7 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        $catalog = json_decode(file_get_contents(dirname(base_path()).DIRECTORY_SEPARATOR.'mata kuliah dan cpmk.json'), true, 512, JSON_THROW_ON_ERROR);
+        $catalog = json_decode(file_get_contents(database_path('data/courses.json')), true, 512, JSON_THROW_ON_ERROR);
         User::query()->updateOrCreate(['email' => 'prodi@amikom.ac.id'], ['name' => 'Admin Prodi', 'role' => 'admin_prodi', 'password' => Hash::make('password')]);
         User::query()->updateOrCreate(['email' => 'kaprodi@amikom.ac.id'], ['name' => 'Kaprodi Informatika', 'role' => 'kaprodi', 'password' => Hash::make('password')]);
 
