@@ -6,7 +6,7 @@ const LogoGram = () => <img src="/asset/logo-gram.png" alt="Logo" className="h-6
 
 const items = [
     { label: 'Mahasiswa',     text: 'Akses dashboard & proses magang',       href: '/masuk/mahasiswa', icon: LogoGram   },
-    { label: 'Admin / Prodi', text: 'Review proposal, rilis nilai, monitoring & analitik prodi', href: '/login', icon: ShieldCheck },
+    { label: 'Admin Prodi / Kaprodi', text: 'Review proposal, rilis nilai, monitoring & analitik prodi', href: '/login', icon: ShieldCheck },
 ];
 
 export default function LoginChoice() {
