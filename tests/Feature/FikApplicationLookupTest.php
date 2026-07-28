@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Mail\DplAssigned;
 use App\Models\Internship;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Mail;
 use Tests\TestCase;
 
@@ -42,6 +43,20 @@ class FikApplicationLookupTest extends TestCase
 
             $this->assertDatabaseHas('workflow_events', ['internship_id' => $internship->id, 'phase' => 'terima-kasih', 'status' => $status]);
         }
+    }
+
+    public function test_opening_fik_form_completes_flow_and_redirects_to_real_form(): void
+    {
+        Storage::fake('local');
+        $internship = Internship::create(['id_magang' => 'FIK1', 'nim' => '31.1', 'student_name' => 'MHS', 'student_email' => 'mhs@test.test', 'study_program' => 'IF', 'company_name' => 'PT', 'fik_status' => 'approved']);
+
+        $this->withSession(['student_internship_id' => $internship->id])
+            ->get('/mahasiswa/fik/pengantar/form')
+            ->assertRedirect('https://docs.google.com/forms/d/e/1FAIpQLSdYrZkBFmIvKtDYpFpfJOrDUziBsuzo3TAG5bgoJk-oiGRugQ/viewform');
+
+        $this->assertDatabaseHas('workflow_events', ['internship_id' => $internship->id, 'phase' => 'pengantar', 'status' => 'surat_dikirim_ke_mitra']);
+        $this->assertDatabaseCount('workflow_events', 4);
+        $this->assertTrue(Storage::disk('local')->exists("fik/{$internship->id}/pengantar.pdf"));
     }
 
     public function test_lookup_returns_the_read_only_fik_application(): void

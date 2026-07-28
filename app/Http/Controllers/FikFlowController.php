@@ -12,6 +12,35 @@ use Illuminate\Support\Facades\Storage;
 
 class FikFlowController extends Controller
 {
+    private const FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSdYrZkBFmIvKtDYpFpfJOrDUziBsuzo3TAG5bgoJk-oiGRugQ/viewform';
+
+    public function openForm(Request $request, string $kind)
+    {
+        $flows = [
+            'pengantar' => ['Terkirim', 'Diproses', 'Diterima', 'Surat dikirim ke Mitra'],
+            'dpl' => ['Form terkirim', 'Pengajuan dosen ke fakultas', 'Mahasiswa menerima nama dosen'],
+            'terima-kasih' => ['Dikirim', 'Diterima oleh FIK', 'Dikirim ke Mitra', 'Diterima oleh Mitra'],
+        ];
+        abort_unless(isset($flows[$kind]), 404);
+        DB::transaction(function () use ($request, $kind, $flows) {
+            $internship = Internship::lockForUpdate()->findOrFail($request->session()->get('student_internship_id'));
+            $statuses = $flows[$kind];
+            $terminal = end($statuses);
+            $terminalKey = strtolower(str_replace(' ', '_', $terminal));
+            $alreadyDone = WorkflowEvent::where(['internship_id' => $internship->id, 'phase' => $kind, 'status' => $terminalKey])->exists();
+            if ($alreadyDone) return;
+
+            $path = "fik/{$internship->id}/{$kind}.pdf";
+            Storage::disk('local')->put($path, "%PDF-1.4\n%%EOF");
+            foreach ($statuses as $status) {
+                WorkflowEvent::create(['internship_id' => $internship->id, 'phase' => $kind, 'status' => strtolower(str_replace(' ', '_', $status)), 'actor_type' => 'fik', 'actor_name' => 'FIK (dummy)', 'note' => 'Form FIK selesai · '.$status, 'occurred_at' => now()]);
+            }
+            $internship->update(['fik_flow_status' => $terminal, 'fik_document_path' => $path]);
+        });
+
+        return redirect()->away(self::FORM_URL);
+    }
+
     public function start(Request $request, string $kind)
     {
         $internshipId = $request->session()->get('student_internship_id');

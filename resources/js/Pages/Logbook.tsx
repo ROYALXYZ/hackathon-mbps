@@ -42,7 +42,7 @@ export default function Logbook({ internship, form, flash }: { internship: Inter
             {(flash?.success || flash?.error) && <p role="status" className={`mt-4 rounded-xl p-3 text-sm font-semibold ${flash.error ? "bg-red-50 text-red-700" : "bg-emerald-50 text-emerald-700"}`}>{flash.error ?? flash.success}</p>}
 
             <section className="mt-6 overflow-hidden rounded-2xl border border-violet-200 bg-white"><h2 className="bg-[#702B8C] px-5 py-3 text-sm font-bold text-white">Profil Mahasiswa</h2><dl className="grid gap-4 p-5 sm:grid-cols-2 lg:grid-cols-3">
-                {[["Nama", internship.student_name], ["NIM", internship.nim], ["Email", internship.student_email], ["Lokasi Magang", internship.company_name], ["Dosen Pendamping", internship.dpl_name ?? "Belum ditetapkan"], ["Periode", `${internship.start_date ?? "-"} s.d. ${internship.end_date ?? "-"}`]].map(([label, value]) => <div key={label} className="rounded-xl bg-violet-50 p-3"><dt className="text-xs font-bold text-violet-800">{label}</dt><dd className="mt-1 text-sm text-slate-700">{value}</dd></div>)}
+                {[["Nama", internship.student_name], ["NIM", internship.nim], ["Email", internship.student_email], ["Lokasi Magang", internship.company_name], ["Dosen Pendamping", internship.dpl_name ?? "Belum ditetapkan"], ["Periode", `${formatDate(internship.start_date)} s.d. ${formatDate(internship.end_date)}`]].map(([label, value]) => <div key={label} className="rounded-xl bg-violet-50 p-3"><dt className="text-xs font-bold text-violet-800">{label}</dt><dd className="mt-1 text-sm text-slate-700">{value}</dd></div>)}
             </dl></section>
 
             <div className="mt-6 space-y-4">{data.data.entries.map((entry, index) => { const open = openEntries.has(index); return <section key={index} className="rounded-2xl border border-violet-100 bg-white shadow-sm">
@@ -60,3 +60,4 @@ export default function Logbook({ internship, form, flash }: { internship: Inter
 }
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) { return <label className="mt-4 flex min-w-0 flex-col gap-2 text-sm font-bold text-slate-700">{label}{children}</label>; }
+function formatDate(value?: string) { return value ? new Date(value).toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" }) : "-"; }

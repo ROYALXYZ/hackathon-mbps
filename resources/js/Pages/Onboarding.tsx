@@ -7,13 +7,15 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 import StudentShell from "@/Layouts/StudentShell";
-type I = { student_name: string; id_magang: string; dpl_name?: string };
-type P = { status: string; review_note?: string } | null;
+type I = { student_name: string; nim: string; id_magang: string; company_name: string; dpl_name?: string };
+type P = { status: string; review_note?: string; submitted_at?: string } | null;
 type Props = {
     internship: I;
     proposal: P;
     conversionProposal: P;
     workflowForms: Record<string, string>;
+    workflowFormDetails: Record<string, { status: string; data?: Record<string, string> }>;
+    workflowEvents: Record<string, { status: string; actor?: string; note?: string; occurred_at?: string }>;
     fikStatuses: Record<string, string>;
     flash?: { success?: string; error?: string };
 };
@@ -26,17 +28,20 @@ type S = {
     state?: string;
     actionLabel?: string;
     fikStatus?: string;
+    detail?: [string, string][];
 };
 const fik = {
-    pengantar: "/mahasiswa/fik/pengantar",
-    dpl: "/mahasiswa/fik/dpl",
-    akhir: "/mahasiswa/fik/terima-kasih",
+    pengantar: "/mahasiswa/fik/pengantar/form",
+    dpl: "/mahasiswa/fik/dpl/form",
+    akhir: "/mahasiswa/fik/terima-kasih/form",
 };
 export default function Onboarding({
     internship,
     proposal,
     conversionProposal,
     workflowForms,
+    workflowFormDetails,
+    workflowEvents,
     fikStatuses,
     flash,
 }: Props) {
@@ -51,6 +56,8 @@ export default function Onboarding({
     const claimStatus = workflowForms["klaim-nilai"] ?? "draft";
     const claimDocumentStatus = workflowForms["dokumen-klaim"] ?? "draft";
     const proposalReady = ps === "draft" || ps === "revision";
+    const detail = (rows: [string, string | undefined][]) => rows.filter(([, value]) => value && value !== "-") as [string, string][];
+    const event = (phase: string) => workflowEvents[phase];
     const groups: { t: string; s: S[] }[] = [
         {
             t: "Pengajuan ID Magang",
@@ -60,12 +67,14 @@ export default function Onboarding({
                     t: "Buat ID (FIK)",
                     d: "Selesai. Diverifikasi FIK.",
                     state: "done",
+                    detail: detail([["Status", "Terverifikasi FIK"], ["NIM", internship.nim]]),
                 },
                 {
                     n: "2",
                     t: "Dapat ID",
                     d: `Selesai. ID Magang: ${internship.id_magang}`,
                     state: "done",
+                    detail: detail([["ID Magang", internship.id_magang], ["Instansi tujuan", internship.company_name]]),
                 },
             ],
         },
@@ -87,15 +96,15 @@ export default function Onboarding({
                               : ps === "revision"
                                 ? "revision"
                                 : "active",
+                    detail: ps === "approved" || ps === "submitted" ? detail([["Status", ps === "approved" ? "Disetujui" : "Dikirim untuk audit"], ["Tanggal pengajuan", proposal?.submitted_at ? new Date(proposal.submitted_at).toLocaleDateString("id-ID") : undefined]]) : undefined,
                 },
                 {
                     n: "5",
                     t: "Review Proposal",
                     d: "Admin Prodi · audit dokumen.",
                     state:
-                        ps === "submitted" || ps === "approved"
-                            ? "done"
-                            : "audit",
+                        ps === "approved" ? "done" : "audit",
+                    detail: ps === "approved" ? detail([["Status", "Disetujui Admin Prodi"], ["Catatan review", proposal?.review_note ?? "Tidak ada catatan"]]) : undefined,
                 },
                 {
                     n: "6",
@@ -130,7 +139,8 @@ export default function Onboarding({
                     state:
                         fikFlowStatus === "Surat dikirim ke Mitra"
                             ? "done"
-                            : "active",
+                             : "active",
+                    detail: fikFlowStatus === "Surat dikirim ke Mitra" ? detail([["Status Form FIK", "Terkirim"], ["Instansi tujuan", internship.company_name], ["Tanggal pengiriman", event("pengantar")?.occurred_at ? new Date(event("pengantar")!.occurred_at!).toLocaleDateString("id-ID") : undefined]]) : undefined,
                 },
                 {
                     n: "8",
@@ -350,6 +360,17 @@ export default function Onboarding({
                     <h1 className="text-2xl font-bold text-violet-900">
                         Detail Tahap Proses
                     </h1>
+                    <button
+                        type="button"
+                        onClick={() => {
+                            if (window.confirm("Reset seluruh progress onboarding demo? Data master mahasiswa tetap aman.")) {
+                                router.post("/mahasiswa/onboarding/reset");
+                            }
+                        }}
+                        className="mt-4 rounded-lg border border-red-200 px-3 py-2 text-xs font-bold text-red-700 hover:bg-red-50"
+                    >
+                        Reset Progress Demo
+                    </button>
                 </header>
                 {(flash?.success || flash?.error) && (
                     <p
@@ -417,9 +438,10 @@ export default function Onboarding({
                                                     </h3>
                                                     <Badge state={s.state} />
                                                 </div>
-                                                <p className="mt-1 text-sm leading-6 text-slate-600">
-                                                    {s.d}
-                                                </p>
+                                                 <p className="mt-1 text-sm leading-6 text-slate-600">
+                                                     {s.d}
+                                                 </p>
+                                                 {s.state === "done" && s.detail && <div className="mt-4 space-y-2">{s.detail.map(([label, value]) => <div key={label} className="flex justify-between gap-4 rounded-xl border border-emerald-100 bg-emerald-50/60 px-3 py-2 text-sm"><span className="text-slate-600">{label}</span><strong className="text-right text-slate-900">{value}</strong></div>)}</div>}
                                                  {s.href &&
                                                      s.href === "/mahasiswa/penilaian-mitra/request" ? (
                                                          <button type="button" onClick={() => router.post(s.href!)} className="mt-4 inline-flex items-center gap-2 rounded-lg bg-violet-800 px-4 py-2 text-sm font-bold text-white">
@@ -429,12 +451,10 @@ export default function Onboarding({
                                                      (s.href ===
                                                     "/mahasiswa/fik/dpl/resend" ? (
                                                         <button
-                                                            type="button"
-                                                            onClick={() =>
-                                                                router.post(
-                                                                    s.href!,
-                                                                )
-                                                            }
+                                                             type="button"
+                                                             onClick={() =>
+                                                                     router.post(s.href!)
+                                                             }
                                                             className="mt-4 inline-flex items-center gap-2 rounded-lg bg-violet-800 px-4 py-2 text-sm font-bold text-white"
                                                         >
                                                             {s.actionLabel}
@@ -449,9 +469,7 @@ export default function Onboarding({
                                                             <button
                                                                 type="button"
                                                                 onClick={() =>
-                                                                    router.post(
-                                                                        s.href!,
-                                                                    )
+                                                                     window.location.assign(s.href!)
                                                                 }
                                                                 className="mt-4 inline-flex items-center gap-2 rounded-lg bg-violet-800 px-4 py-2 text-sm font-bold text-white"
                                                             >

@@ -12,11 +12,13 @@ class StudentDashboardController extends Controller
 {
     public function __invoke(Request $request): Response
     {
-        $internship = Internship::with(['workflowEvents' => fn ($query) => $query->latest('occurred_at')])
+        $internship = Internship::with(['proposal', 'workflowEvents' => fn ($query) => $query->latest('occurred_at')])
             ->findOrFail($request->session()->get('student_internship_id'));
         $release = WorkflowForm::where(['internship_id' => $internship->id, 'form_key' => 'rilis-nilai', 'status' => 'released'])->first();
+        $workflowForms = WorkflowForm::where('internship_id', $internship->id)->pluck('status', 'form_key');
+        $fikStatuses = collect(['pengantar', 'dpl', 'terima-kasih'])->mapWithKeys(fn ($phase) => [$phase => $internship->workflowEvents()->where('phase', $phase)->latest('id')->value('status')]);
 
-        return Inertia::render('StudentDashboard', ['internship' => $internship, 'release' => $release]);
+        return Inertia::render('StudentDashboard', ['internship' => $internship, 'release' => $release, 'proposal' => $internship->proposal, 'fikStatuses' => $fikStatuses, 'workflowForms' => $workflowForms]);
     }
 
     public function profile(Request $request): Response

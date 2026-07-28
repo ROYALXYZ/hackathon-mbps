@@ -1,13 +1,12 @@
 import { Head, Link } from '@inertiajs/react';
-import { ArrowLeft, BarChart3, ChevronRight, ShieldCheck } from 'lucide-react';
+import { ArrowLeft, ChevronRight, ShieldCheck } from 'lucide-react';
 import CanvasDots from '@/Components/CanvasDots';
 
 const LogoGram = () => <img src="/asset/logo-gram.png" alt="Logo" className="h-6 w-6 object-contain"/>;
 
 const items = [
     { label: 'Mahasiswa',     text: 'Akses dashboard & proses magang',       href: '/masuk/mahasiswa', icon: LogoGram   },
-    { label: 'Admin / Prodi', text: 'Review proposal & rilis nilai',          href: '/login',           icon: ShieldCheck },
-    { label: 'Kaprodi',       text: 'Monitoring & analitik magang prodi',     href: '/login',           icon: BarChart3   },
+    { label: 'Admin / Prodi', text: 'Review proposal, rilis nilai, monitoring & analitik prodi', href: '/login', icon: ShieldCheck },
 ];
 
 export default function LoginChoice() {

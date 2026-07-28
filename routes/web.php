@@ -40,6 +40,7 @@ Route::post('/masuk/mahasiswa', [StudentAuthController::class, 'store'])->name('
 Route::get('/mahasiswa/dashboard', StudentDashboardController::class)->middleware('student.session')->name('student.dashboard');
 Route::middleware('student.session')->group(function () {
     Route::get('/mahasiswa/onboarding', OnboardingController::class)->name('student.onboarding');
+    Route::post('/mahasiswa/onboarding/reset', [OnboardingController::class, 'reset'])->name('student.onboarding.reset');
     Route::get('/mahasiswa/profil', [StudentDashboardController::class, 'profile'])->name('student.profile');
     Route::get('/mahasiswa/proposal', [ProposalController::class, 'edit'])->name('student.proposal.edit');
     Route::post('/mahasiswa/proposal', [ProposalController::class, 'store'])->name('student.proposal.store');
@@ -57,6 +58,7 @@ Route::middleware('student.session')->group(function () {
     Route::get('/mahasiswa/form/{key}', [WorkflowFormController::class, 'edit'])->name('student.workflow.edit');
     Route::post('/mahasiswa/form/{key}', [WorkflowFormController::class, 'store'])->name('student.workflow.store');
     Route::post('/mahasiswa/fik/{kind}', [FikFlowController::class, 'start'])->name('student.fik.start');
+    Route::get('/mahasiswa/fik/{kind}/form', [FikFlowController::class, 'openForm'])->name('student.fik.form');
     Route::post('/mahasiswa/fik/dpl/resend', [FikFlowController::class, 'resendDpl'])->name('student.fik.dpl.resend');
     Route::get('/mahasiswa/fik/document', [FikFlowController::class, 'document'])->name('student.fik.document');
     Route::post('/mahasiswa/logout', function (Request $request) {
