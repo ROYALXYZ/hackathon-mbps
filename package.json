@@ -14,6 +14,7 @@
         "@types/node": "^22.12.0",
         "@types/react": "^18.0.28",
         "@types/react-dom": "^18.0.10",
+        "@types/three": "^0.185.1",
         "@vitejs/plugin-react": "^4.2.0",
         "autoprefixer": "^10.4.12",
         "axios": "^1.11.0",
@@ -27,6 +28,7 @@
         "vite": "^7.0.7"
     },
     "dependencies": {
-        "lucide-react": "^1.27.0"
+        "lucide-react": "^1.27.0",
+        "three": "^0.185.1"
     }
 }

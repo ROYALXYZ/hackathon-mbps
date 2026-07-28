@@ -1,6 +1,8 @@
 import { Head, Link, useForm } from '@inertiajs/react';
 import { Clock, Mail, MapPin, Search, X, Briefcase, CheckCircle2 } from 'lucide-react';
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
+
+const PixelBlast = lazy(() => import('@/Components/PixelBlast'));
 
 type FilterType = 'All' | 'Internship' | 'Studi Independen';
 
@@ -210,26 +212,16 @@ export default function Welcome() {
             </nav>
 
             {/* ── Hero ── */}
-            <section className="relative overflow-hidden px-6 py-24 text-center md:py-32">
-                {/* Grid dot background */}
-                <div
-                    className="pointer-events-none absolute inset-0"
-                    style={{
-                        backgroundImage: `radial-gradient(circle, #7c3aed22 1px, transparent 1px)`,
-                        backgroundSize: '28px 28px',
-                    }}
-                />
-                {/* Glow orbs */}
-                <div className="pointer-events-none absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/4 h-[480px] w-[480px] rounded-full bg-violet-400/20 blur-[100px]" />
-                <div className="pointer-events-none absolute left-1/4 bottom-0 h-[320px] w-[320px] rounded-full bg-fuchsia-400/15 blur-[80px]" />
-                <div className="pointer-events-none absolute right-1/4 top-1/3 h-[220px] w-[220px] rounded-full bg-indigo-400/15 blur-[60px]" />
+            <section className="relative min-h-[620px] overflow-hidden bg-[#0f0c14] px-6 py-24 text-center md:py-32">
+                <Suspense fallback={null}><PixelBlast color="#B497CF" pixelSize={5} patternScale={2} patternDensity={0.92} speed={0.35} edgeFade={0.12} /></Suspense>
+                <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_55%_45%,transparent_0%,#0f0c14_72%)]" />
 
                 {/* Bottom fade */}
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#fcfbff] to-transparent" />
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0f0c14] to-transparent" />
 
                 <div className="relative z-10">
                     {/* Badge pill */}
-                    <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-violet-200 bg-white/80 px-4 py-1.5 text-xs font-semibold text-violet-700 shadow-sm backdrop-blur-sm">
+                    <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-xs font-semibold text-violet-200 backdrop-blur-sm">
                         <span className="relative flex h-2 w-2">
                             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-violet-500 opacity-75"/>
                             <span className="relative inline-flex h-2 w-2 rounded-full bg-violet-600"/>
@@ -238,10 +230,10 @@ export default function Welcome() {
                     </div>
 
                     {/* Heading */}
-                    <h1 className="mx-auto max-w-3xl text-4xl font-extrabold tracking-tight text-slate-900 md:text-6xl md:leading-tight">
+                    <h1 className="mx-auto max-w-3xl text-4xl font-extrabold tracking-tight text-white md:text-6xl md:leading-tight">
                         Konversi Magang Anda{' '}
                         <span className="relative inline-block">
-                            <span className="bg-gradient-to-r from-violet-600 via-purple-600 to-fuchsia-600 bg-clip-text text-transparent">
+                            <span className="bg-gradient-to-r from-violet-300 via-purple-300 to-fuchsia-300 bg-clip-text text-transparent">
                                 Dengan Mudah
                             </span>
                             {/* underline decoration */}
@@ -257,18 +249,18 @@ export default function Welcome() {
                         </span>
                     </h1>
 
-                    <p className="mx-auto mt-6 max-w-xl text-base text-slate-500 md:text-lg">
+                    <p className="mx-auto mt-6 max-w-xl text-base text-slate-300 md:text-lg">
                         Masukkan NIM untuk melacak status pengajuan Form FIK sebelum ID Magang terbit. Satu platform, semua proses magang.
                     </p>
 
                     {/* Search bar */}
-                    <form onSubmit={submit} className="mx-auto mt-8 flex max-w-2xl overflow-hidden rounded-2xl bg-white p-1.5 shadow-xl shadow-violet-100 ring-1 ring-violet-200">
+                    <form onSubmit={submit} className="mx-auto mt-8 flex max-w-2xl overflow-hidden rounded-2xl bg-[#1b1622]/90 p-1.5 shadow-2xl ring-1 ring-white/15 backdrop-blur">
                         <label className="flex flex-1 items-center gap-3 px-4">
                             <Search className="shrink-0 text-slate-400" size={18}/>
                             <input
                                 value={data.nim}
                                 onChange={e => setData('nim', e.target.value)}
-                                className="w-full bg-transparent py-2.5 text-sm outline-none placeholder:text-slate-400"
+                                className="w-full border-0 bg-transparent py-2.5 text-sm text-white outline-none placeholder:text-slate-500 focus:ring-0"
                                 placeholder="Masukkan NIM Anda... (contoh: 31.11.0001)"
                             />
                         </label>
@@ -289,8 +281,8 @@ export default function Welcome() {
                             { value: '100%', label: 'Terdigitalisasi' },
                         ].map(s => (
                             <div key={s.label} className="text-center">
-                                <p className="text-2xl font-extrabold text-violet-700">{s.value}</p>
-                                <p className="mt-0.5 text-xs text-slate-500">{s.label}</p>
+                                <p className="text-2xl font-extrabold text-violet-300">{s.value}</p>
+                                <p className="mt-0.5 text-xs text-slate-400">{s.label}</p>
                             </div>
                         ))}
                     </div>
