@@ -36,6 +36,14 @@ class DatabaseSeeder extends Seeder
             'dpl_email' => 'arifiyanto@amikom.ac.id', 'fik_synced_at' => Carbon::parse('2026-01-02 09:21:00'),
         ]);
 
+        Internship::query()->updateOrCreate(['nim' => '31.11.0002'], [
+            'id_magang' => null, 'student_name' => 'MHS 2', 'student_email' => 'mhs2@students.amikom.ac.id',
+            'study_program' => 'S1 Informatika', 'internship_type' => 'Magang Mandiri',
+            'company_name' => 'PT Teknologi Nusantara', 'company_address' => 'Yogyakarta',
+            'semester' => 'Genap', 'academic_year' => '2025/2026', 'fik_status' => 'processing',
+            'fik_flow_status' => 'Form FIK diproses', 'fik_synced_at' => now(),
+        ]);
+
         WorkflowEvent::query()->updateOrCreate(['internship_id' => $internship->id, 'phase' => 'pengajuan_id', 'status' => 'approved'], [
             'actor_type' => 'fik', 'actor_name' => 'FIK', 'note' => 'ID Magang diterbitkan.', 'occurred_at' => Carbon::parse('2026-01-02 09:21:00'),
         ]);
