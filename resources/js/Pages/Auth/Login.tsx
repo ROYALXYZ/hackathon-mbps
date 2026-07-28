@@ -1,10 +1,5 @@
-import Checkbox from '@/Components/Checkbox';
-import InputError from '@/Components/InputError';
-import InputLabel from '@/Components/InputLabel';
-import PrimaryButton from '@/Components/PrimaryButton';
-import TextInput from '@/Components/TextInput';
-import GuestLayout from '@/Layouts/GuestLayout';
 import { Head, Link, useForm } from '@inertiajs/react';
+import { ArrowLeft } from 'lucide-react';
 import { FormEventHandler } from 'react';
 
 export default function Login({
@@ -28,83 +23,113 @@ export default function Login({
         });
     };
 
-    return (
-        <GuestLayout>
-            <Head title="Log in" />
-
-            {status && (
-                <div className="mb-4 text-sm font-medium text-green-600">
-                    {status}
-                </div>
-            )}
-
-            <form onSubmit={submit}>
-                <div>
-                    <InputLabel htmlFor="email" value="Email" />
-
-                    <TextInput
-                        id="email"
-                        type="email"
-                        name="email"
-                        value={data.email}
-                        className="mt-1 block w-full"
-                        autoComplete="username"
-                        isFocused={true}
-                        onChange={(e) => setData('email', e.target.value)}
+    return <>
+        <Head title="Masuk Pegawai | RAMA" />
+        <main className="grid min-h-screen bg-[linear-gradient(135deg,#062b62,#046b79)] md:grid-cols-2">
+            {/* Panel kiri */}
+            <aside className="relative hidden place-items-center bg-violet-950 p-12 text-white md:grid overflow-hidden">
+                {/* Background Image dengan Overlay */}
+                <div className="absolute inset-0 z-0">
+                    <img 
+                        src="/asset/gedung-amikom.jpg" 
+                        alt="Gedung Amikom" 
+                        className="h-full w-full object-cover opacity-30 mix-blend-luminosity" 
                     />
-
-                    <InputError message={errors.email} className="mt-2" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-violet-950 via-violet-950/80 to-transparent" />
+                    <div className="absolute inset-0 bg-violet-900/30 mix-blend-multiply" />
                 </div>
 
-                <div className="mt-4">
-                    <InputLabel htmlFor="password" value="Password" />
-
-                    <TextInput
-                        id="password"
-                        type="password"
-                        name="password"
-                        value={data.password}
-                        className="mt-1 block w-full"
-                        autoComplete="current-password"
-                        onChange={(e) => setData('password', e.target.value)}
-                    />
-
-                    <InputError message={errors.password} className="mt-2" />
+                <div className="relative z-10">
+                    <img src="/asset/logo-gram.png" alt="RAMA Logo" className="h-20 w-20 object-contain drop-shadow-lg"/>
+                    <h1 className="mt-5 text-5xl font-bold drop-shadow-md">RAMA</h1>
+                    <p className="mt-3 text-violet-200 drop-shadow">Satu perjalanan magang. Satu status yang jelas.</p>
                 </div>
+            </aside>
 
-                <div className="mt-4 block">
-                    <label className="flex items-center">
-                        <Checkbox
-                            name="remember"
-                            checked={data.remember}
-                            onChange={(e) =>
-                                setData(
-                                    'remember',
-                                    (e.target.checked || false) as false,
-                                )
-                            }
-                        />
-                        <span className="ms-2 text-sm text-gray-600">
-                            Remember me
-                        </span>
-                    </label>
-                </div>
+            {/* Panel kanan — form */}
+            <section className="grid place-items-center p-6">
+                <div className="w-full max-w-md">
+                    {/* Tombol kembali */}
+                    <Link
+                        href="/masuk"
+                        className="mb-4 inline-flex items-center gap-1.5 text-sm font-medium text-white/70 hover:text-white transition"
+                    >
+                        <ArrowLeft size={15}/> Kembali
+                    </Link>
 
-                <div className="mt-4 flex items-center justify-end">
-                    {canResetPassword && (
-                        <Link
-                            href={route('password.request')}
-                            className="rounded-md text-sm text-gray-600 underline hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+                    <form
+                        onSubmit={submit}
+                        className="w-full max-w-md rounded-3xl bg-white p-8 shadow-2xl"
+                    >
+                        <h2 className="text-2xl font-bold text-violet-900">Masuk sebagai Pegawai</h2>
+                        <p className="mt-1 text-sm text-slate-500">Gunakan Email dan Password untuk masuk.</p>
+
+                        {status && (
+                            <div className="mt-4 text-sm font-medium text-green-600">
+                                {status}
+                            </div>
+                        )}
+
+                        <label className="mt-7 block text-sm font-semibold">
+                            Email
+                            <input
+                                type="email"
+                                value={data.email}
+                                onChange={e => setData('email', e.target.value)}
+                                className="mt-2 w-full rounded-xl border p-3"
+                                autoComplete="username"
+                                autoFocus
+                            />
+                        </label>
+                        {errors.email && <p className="mt-1 text-sm text-red-600">{errors.email}</p>}
+
+                        <label className="mt-4 block text-sm font-semibold">
+                            Password
+                            <input
+                                type="password"
+                                value={data.password}
+                                onChange={e => setData('password', e.target.value)}
+                                className="mt-2 w-full rounded-xl border p-3"
+                                autoComplete="current-password"
+                            />
+                        </label>
+                        {errors.password && <p className="mt-1 text-sm text-red-600">{errors.password}</p>}
+
+                        <div className="mt-4 block">
+                            <label className="flex items-center">
+                                <input
+                                    type="checkbox"
+                                    name="remember"
+                                    checked={data.remember}
+                                    onChange={(e) => setData('remember', e.target.checked)}
+                                    className="rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500"
+                                />
+                                <span className="ms-2 text-sm text-gray-600">
+                                    Ingat saya
+                                </span>
+                            </label>
+                        </div>
+
+                        <button
+                            disabled={processing}
+                            className="mt-6 w-full rounded-xl bg-violet-800 py-3 font-semibold text-white hover:bg-violet-900 transition disabled:opacity-60"
                         >
-                            Forgot your password?
-                        </Link>
-                    )}
+                            Masuk
+                        </button>
 
-                    <PrimaryButton className="ms-4" disabled={processing}>
-                        Log in
-                    </PrimaryButton>
+                        <div className="mt-5 space-y-2 text-center text-sm">
+                            {canResetPassword && (
+                                <Link
+                                    href={route('password.request')}
+                                    className="font-semibold text-violet-700 hover:underline"
+                                >
+                                    Lupa password Anda?
+                                </Link>
+                            )}
+                        </div>
+                    </form>
                 </div>
-            </form>
-        </GuestLayout>
-    );
+            </section>
+        </main>
+    </>;
 }
