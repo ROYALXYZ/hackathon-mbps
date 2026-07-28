@@ -39,4 +39,14 @@ class OnboardingConversionStatusTest extends TestCase
                 ->assertInertia(fn ($page) => $page->where('proposal.status', $status));
         }
     }
+
+    public function test_conversion_menu_returns_student_to_onboarding_until_proposal_is_approved(): void
+    {
+        $internship = Internship::create(['id_magang' => 'FIK1', 'nim' => '31.1', 'student_name' => 'MHS', 'student_email' => 'mhs@test.test', 'study_program' => 'IF', 'company_name' => 'PT', 'fik_status' => 'approved']);
+
+        $this->withSession(['student_internship_id' => $internship->id])
+            ->get('/mahasiswa/konversi')
+            ->assertRedirect('/mahasiswa/onboarding')
+            ->assertSessionHas('error', 'Usulan Konversi tersedia setelah proposal disetujui Prodi.');
+    }
 }

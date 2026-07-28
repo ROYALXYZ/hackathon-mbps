@@ -15,7 +15,10 @@ class ConversionProposalController extends Controller
     public function edit(Request $request)
     {
         $internship = Internship::findOrFail($request->session()->get('student_internship_id'));
-        abort_unless($internship->proposal?->status === 'approved', 403, 'Proposal harus disetujui Prodi terlebih dahulu.');
+        if ($internship->proposal?->status !== 'approved') {
+            return redirect()->route('student.onboarding')->with('error', 'Usulan Konversi tersedia setelah proposal disetujui Prodi.');
+        }
+
         return inertia('ConversionProposalForm', [
             'internship' => $internship,
             'courses' => Course::with('outcomes')->orderBy('code')->get(),
@@ -117,5 +120,4 @@ class ConversionProposalController extends Controller
 
         return view('conversion-proposal-review-result', ['conversionProposal' => $conversionProposal->load('internship'), 'decision' => $decision]);
     }
-
 }
