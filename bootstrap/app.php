@@ -21,6 +21,20 @@ return Application::configure(basePath: dirname(__DIR__))
             'student.session' => \App\Http\Middleware\EnsureStudentSession::class,
             'role' => \App\Http\Middleware\EnsureRole::class,
         ]);
+
+        $middleware->redirectUsersTo(function (\Illuminate\Http\Request $request) {
+            if (auth()->check()) {
+                return match (auth()->user()->role) {
+                    'admin_prodi' => route('admin.dashboard', absolute: false),
+                    'kaprodi' => route('kaprodi.dashboard', absolute: false),
+                    default => route('dashboard', absolute: false),
+                };
+            }
+            if ($request->session()->has('student_internship_id')) {
+                return route('student.dashboard', absolute: false);
+            }
+            return '/';
+        });
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

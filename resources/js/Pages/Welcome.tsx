@@ -1,6 +1,7 @@
 import { Head, Link, useForm } from '@inertiajs/react';
-import { Clock, Mail, MapPin, Search, X, Briefcase, CheckCircle2 } from 'lucide-react';
+import { Clock, Mail, MapPin, Search, X, Briefcase, CheckCircle2, RefreshCw, Settings2, Eye, ShieldCheck } from 'lucide-react';
 import { lazy, Suspense, useState } from 'react';
+import CanvasDots from '@/Components/CanvasDots';
 
 const PixelBlast = lazy(() => import('@/Components/PixelBlast'));
 
@@ -211,17 +212,37 @@ export default function Welcome() {
                 </div>
             </nav>
 
-            {/* ── Hero ── */}
-            <section className="relative min-h-[620px] overflow-hidden bg-[#0f0c14] px-6 py-24 text-center md:py-32">
-                <Suspense fallback={null}><PixelBlast color="#B497CF" pixelSize={5} patternScale={2} patternDensity={0.92} speed={0.35} edgeFade={0.12} /></Suspense>
-                <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_55%_45%,transparent_0%,#0f0c14_72%)]" />
-
-                {/* Bottom fade */}
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0f0c14] to-transparent" />
-
+            {/* ── Premium Hero Section ── */}
+            <header className="relative flex min-h-[90vh] items-center justify-center overflow-hidden bg-white px-6 py-20 text-center">
+                
+                {/* Pixel Blast Background Effect */}
+                <div className="absolute inset-0 z-0">
+                    <Suspense fallback={null}>
+                        <PixelBlast
+                            variant="square"
+                            pixelSize={4}
+                            color="#B497CF"
+                            patternScale={2}
+                            patternDensity={1}
+                            pixelSizeJitter={0}
+                            enableRipples
+                            rippleSpeed={0.4}
+                            rippleThickness={0.12}
+                            rippleIntensityScale={1.5}
+                            liquid={false}
+                            liquidStrength={0.12}
+                            liquidRadius={1.2}
+                            liquidWobbleSpeed={5}
+                            speed={0.5}
+                            edgeFade={0.25}
+                            transparent
+                        />
+                    </Suspense>
+                </div>
+                
                 <div className="relative z-10">
                     {/* Badge pill */}
-                    <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-xs font-semibold text-violet-200 backdrop-blur-sm">
+                    <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-violet-200 bg-violet-50 px-4 py-1.5 text-xs font-semibold text-violet-700 backdrop-blur-sm shadow-sm">
                         <span className="relative flex h-2 w-2">
                             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-violet-500 opacity-75"/>
                             <span className="relative inline-flex h-2 w-2 rounded-full bg-violet-600"/>
@@ -230,10 +251,10 @@ export default function Welcome() {
                     </div>
 
                     {/* Heading */}
-                    <h1 className="mx-auto max-w-3xl text-4xl font-extrabold tracking-tight text-white md:text-6xl md:leading-tight">
+                    <h1 className="mx-auto max-w-3xl text-4xl font-extrabold tracking-tight text-slate-900 md:text-6xl md:leading-tight">
                         Konversi Magang Anda{' '}
                         <span className="relative inline-block">
-                            <span className="bg-gradient-to-r from-violet-300 via-purple-300 to-fuchsia-300 bg-clip-text text-transparent">
+                            <span className="bg-gradient-to-r from-violet-600 via-purple-600 to-fuchsia-600 bg-clip-text text-transparent">
                                 Dengan Mudah
                             </span>
                             {/* underline decoration */}
@@ -249,24 +270,24 @@ export default function Welcome() {
                         </span>
                     </h1>
 
-                    <p className="mx-auto mt-6 max-w-xl text-base text-slate-300 md:text-lg">
+                    <p className="mx-auto mt-6 max-w-xl text-base text-slate-600 md:text-lg">
                         Masukkan NIM untuk melacak status pengajuan Form FIK sebelum ID Magang terbit. Satu platform, semua proses magang.
                     </p>
 
                     {/* Search bar */}
-                    <form onSubmit={submit} className="mx-auto mt-8 flex max-w-2xl overflow-hidden rounded-2xl bg-[#1b1622]/90 p-1.5 shadow-2xl ring-1 ring-white/15 backdrop-blur">
+                    <form onSubmit={submit} className="mx-auto mt-8 flex max-w-2xl overflow-hidden rounded-2xl bg-white p-1.5 shadow-xl ring-1 ring-slate-200 backdrop-blur">
                         <label className="flex flex-1 items-center gap-3 px-4">
                             <Search className="shrink-0 text-slate-400" size={18}/>
                             <input
                                 value={data.nim}
                                 onChange={e => setData('nim', e.target.value)}
-                                className="w-full border-0 bg-transparent py-2.5 text-sm text-white outline-none placeholder:text-slate-500 focus:ring-0"
+                                className="w-full border-0 bg-transparent py-2.5 text-sm text-slate-900 outline-none placeholder:text-slate-400 focus:ring-0"
                                 placeholder="Masukkan NIM Anda... (contoh: 31.11.0001)"
                             />
                         </label>
                         <button
                             disabled={processing}
-                            className="rounded-xl bg-gradient-to-r from-violet-700 to-purple-700 px-7 py-2.5 text-sm font-semibold text-white shadow-md transition hover:from-violet-800 hover:to-purple-800 disabled:opacity-60"
+                            className="rounded-xl bg-gradient-to-r from-violet-600 to-purple-600 px-7 py-2.5 text-sm font-semibold text-white shadow-md transition hover:from-violet-700 hover:to-purple-700 disabled:opacity-60"
                         >
                             Cari Status
                         </button>
@@ -281,14 +302,66 @@ export default function Welcome() {
                             { value: '100%', label: 'Terdigitalisasi' },
                         ].map(s => (
                             <div key={s.label} className="text-center">
-                                <p className="text-2xl font-extrabold text-violet-300">{s.value}</p>
-                                <p className="mt-0.5 text-xs text-slate-400">{s.label}</p>
+                                <p className="text-2xl font-extrabold text-violet-700">{s.value}</p>
+                                <p className="mt-0.5 text-xs text-slate-500">{s.label}</p>
                             </div>
                         ))}
                     </div>
                 </div>
-            </section>
+            </header>
 
+
+            {/* ── Section Kelebihan Sistem Kami ── */}
+            <section className="bg-white py-16">
+                <div className="mx-auto max-w-7xl px-6 md:px-12">
+                    <div className="mb-12 text-center">
+                        <h2 className="text-3xl font-bold text-slate-900">Kelebihan Sistem Kami</h2>
+                        <p className="mt-4 text-slate-500">Platform magang terintegrasi yang didesain untuk kemudahan dan efisiensi semua pihak.</p>
+                    </div>
+
+                    <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+                        <div className="group flex flex-col items-center text-center">
+                            <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-violet-100 text-violet-600 transition-transform group-hover:scale-110 group-hover:bg-violet-600 group-hover:text-white">
+                                <RefreshCw size={28} />
+                            </div>
+                            <h3 className="mb-3 text-lg font-bold text-slate-900">Synchronize</h3>
+                            <p className="text-sm leading-relaxed text-slate-500">
+                                Mengintegrasikan berbagai sistem kampus Bima, Semar, dan form eksternal lainnya menjadi satu kesatuan platform terpusat.
+                            </p>
+                        </div>
+
+                        <div className="group flex flex-col items-center text-center">
+                            <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-violet-100 text-violet-600 transition-transform group-hover:scale-110 group-hover:bg-violet-600 group-hover:text-white">
+                                <Settings2 size={28} />
+                            </div>
+                            <h3 className="mb-3 text-lg font-bold text-slate-900">Automation Digital</h3>
+                            <p className="text-sm leading-relaxed text-slate-500">
+                                Proses administrasi terotomatisasi sehingga mahasiswa tidak perlu lagi mengisi ulang data yang sama berulang kali.
+                            </p>
+                        </div>
+
+                        <div className="group flex flex-col items-center text-center">
+                            <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-violet-100 text-violet-600 transition-transform group-hover:scale-110 group-hover:bg-violet-600 group-hover:text-white">
+                                <Eye size={28} />
+                            </div>
+                            <h3 className="mb-3 text-lg font-bold text-slate-900">Transparency</h3>
+                            <p className="text-sm leading-relaxed text-slate-500">
+                                Transparansi penuh pada setiap tahapan, memungkinkan mahasiswa dan dosen melacak progres kapan saja.
+                            </p>
+                        </div>
+
+                        <div className="group flex flex-col items-center text-center">
+                            <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-violet-100 text-violet-600 transition-transform group-hover:scale-110 group-hover:bg-violet-600 group-hover:text-white">
+                                <ShieldCheck size={28} />
+                            </div>
+                            <h3 className="mb-3 text-lg font-bold text-slate-900">Validation Ease</h3>
+                            <p className="text-sm leading-relaxed text-slate-500">
+                                Memberikan kemudahan bagi mahasiswa dalam melakukan klaim nilai serta proses konversi SKS secara cepat dan tepat.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
 
             {/* ── Section Lowongan ── */}
             <section id="lowongan" className="mx-auto max-w-7xl px-6 py-14">

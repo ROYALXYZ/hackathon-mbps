@@ -1,5 +1,6 @@
 import { Head, Link, useForm } from '@inertiajs/react';
 import { ArrowLeft } from 'lucide-react';
+import CanvasDots from '@/Components/CanvasDots';
 
 const DAFTAR_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSdYrZkBFmIvKtDYpFpfJOrDUziBsuzo3TAG5bgoJk-oiGRugQ/viewform';
 
@@ -8,7 +9,13 @@ export default function StudentLogin() {
 
     return <>
         <Head title="Masuk Mahasiswa | RAMA" />
-        <main className="grid min-h-screen bg-[linear-gradient(135deg,#062b62,#046b79)] md:grid-cols-2">
+        <main className="relative grid min-h-screen bg-[linear-gradient(135deg,#062b62,#046b79)] md:grid-cols-2 overflow-hidden">
+            {/* Interactive Canvas Dots Background */}
+            <div className="pointer-events-auto absolute inset-0 z-0">
+                <CanvasDots />
+                <div className="absolute left-1/2 top-1/2 z-0 h-[40rem] w-[40rem] pointer-events-none -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan-400/20 blur-[100px] mix-blend-screen"></div>
+            </div>
+
             {/* Panel kiri */}
             <aside className="relative hidden place-items-center bg-violet-950 p-12 text-white md:grid overflow-hidden">
                 {/* Background Image dengan Overlay */}
@@ -30,7 +37,7 @@ export default function StudentLogin() {
             </aside>
 
             {/* Panel kanan — form */}
-            <section className="grid place-items-center p-6">
+            <section className="relative z-10 grid place-items-center p-6">
                 <div className="w-full max-w-md">
                     {/* Tombol kembali */}
                     <Link
