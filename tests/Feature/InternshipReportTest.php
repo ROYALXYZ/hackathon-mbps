@@ -9,9 +9,9 @@ use App\Models\Internship;
 use App\Models\Proposal;
 use App\Models\WorkflowForm;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Tests\TestCase;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
+use Tests\TestCase;
 
 class InternshipReportTest extends TestCase
 {
@@ -34,7 +34,7 @@ class InternshipReportTest extends TestCase
         $report = WorkflowForm::where(['internship_id' => $internship->id, 'form_key' => 'laporan-magang'])->firstOrFail();
         $this->assertCount(2, $report->data['photo_paths']);
         $this->assertNotEmpty($report->data['certificate_path']);
-        $preview = $this->withSession(['student_internship_id' => $internship->id])->get('/mahasiswa/laporan/preview')->assertOk()->assertSee(['MHS', 'PIC', 'DPL', 'IF001', 'CPMK 1', 'Membangun API', '90', 'Ringkasan kerja', 'tanpa login', 'Foto 1', 'Foto 2', 'Buka sertifikat']);
+        $preview = $this->withSession(['student_internship_id' => $internship->id])->get('/mahasiswa/laporan/preview')->assertOk()->assertSee(['MHS', 'PIC', 'DPL', 'IF001', 'CPMK 1', 'Membangun API', '90', 'Ringkasan kerja', 'tanpa login', 'Foto 1', 'Foto 2', 'Buka sertifikat', 'Cetak / Simpan PDF', 'Download DOC', 'event.stopPropagation()']);
         preg_match('/href="([^"]*public\/proposal[^"]*)"/', $preview->getContent(), $matches);
         $this->get(html_entity_decode($matches[1]))->assertOk()->assertDownload('proposal.doc');
         $this->get("/public/proposal/{$proposal->id}?signature=invalid")->assertForbidden();

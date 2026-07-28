@@ -13,7 +13,7 @@ class OnboardingController extends Controller
     public function __invoke(Request $request): Response
     {
         $internship = Internship::with(['proposal', 'conversionProposal'])->findOrFail($request->session()->get('student_internship_id'));
-        $labels = ['terkirim' => 'Terkirim', 'diproses' => 'Diproses', 'diterima' => 'Diterima', 'surat_dikirim_ke_mitra' => 'Surat dikirim ke Mitra', 'form_terkirim' => 'Form terkirim', 'pengajuan_dosen_ke_fakultas' => 'Pengajuan dosen ke fakultas', 'mahasiswa_menerima_nama_dosen' => 'Mahasiswa menerima nama dosen'];
+        $labels = ['terkirim' => 'Terkirim', 'diproses' => 'Diproses', 'diterima' => 'Diterima', 'dikirim' => 'Dikirim', 'diterima_oleh_fik' => 'Diterima oleh FIK', 'dikirim_ke_mitra' => 'Dikirim ke Mitra', 'diterima_oleh_mitra' => 'Diterima oleh Mitra', 'surat_dikirim_ke_mitra' => 'Surat dikirim ke Mitra', 'form_terkirim' => 'Form terkirim', 'pengajuan_dosen_ke_fakultas' => 'Pengajuan dosen ke fakultas', 'mahasiswa_menerima_nama_dosen' => 'Mahasiswa menerima nama dosen'];
         $fikStatuses = collect(['pengantar', 'dpl', 'terima-kasih'])->mapWithKeys(function ($phase) use ($internship, $labels) {
             $status = $internship->workflowEvents()->where('phase', $phase)->latest('id')->value('status');
 

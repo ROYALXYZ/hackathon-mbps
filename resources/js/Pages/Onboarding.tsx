@@ -42,9 +42,10 @@ export default function Onboarding({
 }: Props) {
     const fikFlowStatus = fikStatuses.pengantar ?? "ID diterima";
     const dplStatus = fikStatuses.dpl ?? "Belum diajukan";
-    const [active, setActive] = useState(
-        fikFlowStatus === "ID diterima" ? 1 : 2,
-    );
+    const defaultStage = fikFlowStatus === "ID diterima" ? 1 : 2;
+    const requestedStage = Number(new URLSearchParams(window.location.search).get("stage"));
+    const initialStage = Number.isInteger(requestedStage) && requestedStage >= 0 && requestedStage <= 7 ? requestedStage : defaultStage;
+    const [active, setActive] = useState(initialStage);
     const ps = proposal?.status ?? "draft";
     const cps = conversionProposal?.status ?? "draft";
     const claimStatus = workflowForms["klaim-nilai"] ?? "draft";
@@ -256,12 +257,13 @@ export default function Onboarding({
         {
             t: "Proses Magang",
             s: [
-                { n: "14", t: "Magang", d: "Mahasiswa · pelaksanaan." },
+                { n: "14", t: "Magang", d: "Mahasiswa · proses berjalan sampai periode magang selesai.", state: "active" },
                 {
                     n: "15",
                     t: "Logbook (SEMAR)",
-                    d: "Mahasiswa · catatan harian.",
+                    d: "Mahasiswa · logbook tetap dapat diakses dan diperbarui selama magang.",
                     href: "/mahasiswa/form/logbook",
+                    state: "active",
                 },
                 {
                     n: "16",
@@ -279,15 +281,25 @@ export default function Onboarding({
                 {
                     n: "17",
                     t: "Laporan Magang",
-                    d: "Mahasiswa · laporan dan bukti.",
+                    d: "Mahasiswa · laporan dan bukti. Dapat diedit kapan saja.",
                     href: "/mahasiswa/laporan",
+                    state: "active",
                 },
                 {
                     n: "18",
                     t: "Surat Ucapan Terima Kasih",
-                    d: "Mahasiswa · status FIK.",
-                    href: fik.akhir,
+                    d: fikStatuses["terima-kasih"] === "Diterima oleh Mitra"
+                        ? "Ucapan terima kasih sudah diterima Mitra."
+                        : fikStatuses["terima-kasih"] === "Dikirim ke Mitra"
+                          ? "FIK sudah mengirim ucapan terima kasih ke Mitra. Menunggu diterima Mitra."
+                          : fikStatuses["terima-kasih"] === "Diterima oleh FIK"
+                            ? "Ucapan terima kasih sudah diterima FIK. FIK akan meneruskannya ke Mitra."
+                            : fikStatuses["terima-kasih"] === "Dikirim"
+                              ? "Ucapan terima kasih sudah dikirim. Menunggu diterima FIK."
+                              : "Mahasiswa · kirim ucapan terima kasih ke FIK.",
+                    href: fikStatuses["terima-kasih"] === "Diterima oleh Mitra" ? undefined : fik.akhir,
                     fikStatus: fikStatuses["terima-kasih"] ?? "ID diterima",
+                    state: fikStatuses["terima-kasih"] === "Diterima oleh Mitra" ? "done" : "active",
                 },
             ],
         },
@@ -318,6 +330,12 @@ export default function Onboarding({
         },
     ];
     const group = groups[active];
+    const selectStage = (stage: number) => {
+        const url = new URL(window.location.href);
+        url.searchParams.set("stage", String(stage));
+        window.history.replaceState({}, "", url);
+        setActive(stage);
+    };
     return (
         <>
             <Head title="Onboarding | RAMA" />
@@ -344,13 +362,14 @@ export default function Onboarding({
                     <aside className="border-r bg-white p-4">
                         <div className="space-y-1">
                             {groups.map((g, i) => {
-                                const complete = g.s.every(
+                                const completed = g.s.filter(
                                     (step) => step.state === "done",
-                                );
+                                ).length;
+                                const complete = completed === g.s.length;
                                 return (
                                     <button
                                         key={g.t}
-                                        onClick={() => setActive(i)}
+                                         onClick={() => selectStage(i)}
                                         className={`flex w-full items-center gap-3 rounded-xl p-3 text-left ${i === active ? "bg-violet-100 text-violet-900" : "text-slate-600"}`}
                                     >
                                         <span
@@ -369,7 +388,7 @@ export default function Onboarding({
                                             <small>
                                                 {complete
                                                     ? "Selesai"
-                                                    : `${g.s.length} sub-tahap`}
+                                                    : `${completed}/${g.s.length} sub-tahap selesai`}
                                             </small>
                                         </span>
                                         <ChevronRight size={14} />

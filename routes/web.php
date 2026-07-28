@@ -1,36 +1,36 @@
 <?php
 
+use App\Http\Controllers\AdminDashboardController;
+use App\Http\Controllers\AdminProposalController;
+use App\Http\Controllers\ClaimDocumentsController;
+use App\Http\Controllers\ConversionClaimReviewController;
+use App\Http\Controllers\ConversionProposalController;
+use App\Http\Controllers\FikFlowController;
+use App\Http\Controllers\GradeReleaseController;
+use App\Http\Controllers\InternshipReportController;
+use App\Http\Controllers\KaprodiDashboardController;
+use App\Http\Controllers\OnboardingController;
+use App\Http\Controllers\PartnerAssessmentController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProposalController;
 use App\Http\Controllers\ProposalPreviewController;
-use App\Http\Controllers\AdminProposalController;
-use App\Http\Controllers\AdminDashboardController;
-use App\Http\Controllers\KaprodiDashboardController;
-use App\Http\Controllers\ConversionProposalController;
-use App\Http\Controllers\WorkflowFormController;
-use App\Http\Controllers\FikFlowController;
-use App\Http\Controllers\OnboardingController;
-use App\Http\Controllers\StudentAuthController;
-use App\Http\Controllers\StudentDashboardController;
-use App\Http\Controllers\PartnerAssessmentController;
-use App\Http\Controllers\InternshipReportController;
 use App\Http\Controllers\PublicProposalController;
 use App\Http\Controllers\ReportEvidenceController;
-use App\Http\Controllers\ConversionClaimReviewController;
-use App\Http\Controllers\ClaimDocumentsController;
-use App\Http\Controllers\GradeReleaseController;
+use App\Http\Controllers\StudentAuthController;
+use App\Http\Controllers\StudentDashboardController;
+use App\Http\Controllers\WorkflowFormController;
 use App\Models\Internship;
-use Illuminate\Foundation\Application;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
-use Illuminate\Http\Request;
 
 Route::get('/', function () {
     return Inertia::render('Welcome');
 });
 
-Route::get('/lacak-pengajuan', function (\Illuminate\Http\Request $request) {
+Route::get('/lacak-pengajuan', function (Request $request) {
     $data = $request->validate(['nim' => ['required', 'string', 'max:30']]);
+
     return Inertia::render('Tracking', ['nim' => $data['nim'], 'application' => Internship::where('nim', $data['nim'])->first()]);
 })->name('tracking');
 
@@ -57,8 +57,13 @@ Route::middleware('student.session')->group(function () {
     Route::get('/mahasiswa/form/{key}', [WorkflowFormController::class, 'edit'])->name('student.workflow.edit');
     Route::post('/mahasiswa/form/{key}', [WorkflowFormController::class, 'store'])->name('student.workflow.store');
     Route::post('/mahasiswa/fik/{kind}', [FikFlowController::class, 'start'])->name('student.fik.start');
+    Route::post('/mahasiswa/fik/dpl/resend', [FikFlowController::class, 'resendDpl'])->name('student.fik.dpl.resend');
     Route::get('/mahasiswa/fik/document', [FikFlowController::class, 'document'])->name('student.fik.document');
-    Route::post('/mahasiswa/logout', function (Request $request) { $request->session()->forget('student_internship_id'); return redirect()->route('rama.login'); })->name('student.logout');
+    Route::post('/mahasiswa/logout', function (Request $request) {
+        $request->session()->forget('student_internship_id');
+
+        return redirect()->route('rama.login');
+    })->name('student.logout');
 });
 
 Route::get('/dpl/konversi/{conversionProposal}/{decision}', [ConversionProposalController::class, 'reviewForm'])->middleware('signed')->name('dpl.conversion.review.form');
