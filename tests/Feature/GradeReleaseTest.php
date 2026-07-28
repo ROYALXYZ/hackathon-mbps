@@ -33,5 +33,19 @@ class GradeReleaseTest extends TestCase
         $this->assertSame('A', $release->data['grades'][0]['letter']);
         $this->withSession(['student_internship_id' => $i->id])->get('/mahasiswa/dashboard')->assertInertia(fn ($page) => $page->where('release.status', 'released')->where('release.data.grades.0.final_score', 82)->where('release.data.grades.0.letter', 'A'));
         $this->assertDatabaseHas('workflow_events', ['internship_id' => $i->id, 'phase' => 'rilis-nilai', 'status' => 'released']);
+        $this->actingAs($admin)->get("/admin/nilai/{$i->id}/export")
+            ->assertOk()
+            ->assertSee('Nilai Konversi Magang')
+            ->assertSee('Simpan sebagai PDF')
+            ->assertSee('IF001')
+            ->assertSee('82');
+    }
+
+    public function test_grade_export_requires_admin_prodi_and_released_grade(): void
+    {
+        $internship = Internship::create(['id_magang' => 'FIK2', 'nim' => '31.2', 'student_name' => 'MHS', 'student_email' => 'm2@test.test', 'study_program' => 'IF', 'company_name' => 'PT', 'fik_status' => 'approved']);
+
+        $this->get("/admin/nilai/{$internship->id}/export")->assertRedirect('/login');
+        $this->actingAs(User::factory()->create(['role' => 'admin_prodi']))->get("/admin/nilai/{$internship->id}/export")->assertNotFound();
     }
 }

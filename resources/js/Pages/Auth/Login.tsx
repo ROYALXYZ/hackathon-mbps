@@ -24,7 +24,7 @@ export default function Login({
     };
 
     return <>
-        <Head title="Masuk Pegawai | RAMA" />
+        <Head title="Masuk Admin Prodi / Kaprodi | RAMA" />
         <main className="grid min-h-screen bg-[linear-gradient(135deg,#062b62,#046b79)] md:grid-cols-2">
             {/* Panel kiri */}
             <aside className="relative hidden place-items-center bg-violet-950 p-12 text-white md:grid overflow-hidden">
@@ -61,7 +61,7 @@ export default function Login({
                         onSubmit={submit}
                         className="w-full max-w-md rounded-3xl bg-white p-8 shadow-2xl"
                     >
-                        <h2 className="text-2xl font-bold text-violet-900">Masuk sebagai Pegawai</h2>
+                        <h2 className="text-2xl font-bold text-violet-900">Masuk sebagai Admin Prodi / Kaprodi</h2>
                         <p className="mt-1 text-sm text-slate-500">Gunakan Email dan Password untuk masuk.</p>
 
                         {status && (

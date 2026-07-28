@@ -27,6 +27,18 @@ class GradeReleaseController extends Controller
         return back()->with('success', 'Nilai mata kuliah berhasil dirilis.');
     }
 
+    public function export(Internship $internship)
+    {
+        $release = WorkflowForm::where(['internship_id' => $internship->id, 'form_key' => 'rilis-nilai', 'status' => 'released'])->firstOrFail();
+
+        return view('grade-release', [
+            'internship' => $internship,
+            'grades' => $release->data['grades'],
+            'releasedAt' => $release->data['released_at'],
+            'releasedBy' => $release->data['released_by'],
+        ]);
+    }
+
     private function grades(Internship $i): array
     {
         $conversion = $i->conversionProposal;

@@ -45,6 +45,30 @@ class AuthenticationTest extends TestCase
         $response->assertRedirect('/admin');
     }
 
+    public function test_stale_intended_url_does_not_override_admin_dashboard(): void
+    {
+        $user = User::factory()->create(['role' => 'admin_prodi', 'email_verified_at' => now()]);
+
+        $response = $this->withSession(['url.intended' => '/dashboard'])->post('/login', [
+            'email' => $user->email,
+            'password' => 'password',
+        ]);
+
+        $response->assertRedirect('/admin');
+    }
+
+    public function test_stale_intended_url_does_not_override_kaprodi_dashboard(): void
+    {
+        $user = User::factory()->create(['role' => 'kaprodi', 'email_verified_at' => now()]);
+
+        $response = $this->withSession(['url.intended' => '/dashboard'])->post('/login', [
+            'email' => $user->email,
+            'password' => 'password',
+        ]);
+
+        $response->assertRedirect('/kaprodi');
+    }
+
     public function test_users_can_not_authenticate_with_invalid_password(): void
     {
         $user = User::factory()->create();

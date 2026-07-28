@@ -1,4 +1,5 @@
 import { Head, Link } from "@inertiajs/react";
+import AdminShell from "@/Layouts/AdminShell";
 import {
     AlertCircle,
     Award,
@@ -36,9 +37,9 @@ export default function AdminDashboard({
         [Award, "Rata-rata Nilai Rilis", "-", "bg-emerald-500"],
     ] as const;
     return (
-        <>
+        <AdminShell>
             <Head title="Dashboard Admin Prodi | RAMA" />
-            <main className="min-h-screen bg-[#F9F5FF] p-6 md:p-8">
+            <main className="p-6 md:p-8">
                 <div className="mx-auto max-w-7xl">
                     <header className="flex items-start justify-between border-b border-[#702B8C]/10 pb-5">
                         <div>
@@ -57,29 +58,6 @@ export default function AdminDashboard({
                             Export Rekap
                         </button>
                     </header>
-                    <nav className="mt-4 flex gap-5 border-b border-[#702B8C]/10 text-xs font-semibold">
-                        <Link
-                            href="/admin"
-                            className="border-b-2 border-[#702B8C] pb-3 text-[#702B8C]"
-                        >
-                            Monitoring Proses
-                        </Link>
-                        <Link
-                            href="/admin/proposals"
-                            className="pb-3 text-slate-500"
-                        >
-                            Verifikasi Proposal{" "}
-                            <span className="ml-1 rounded-full bg-amber-100 px-1.5 text-amber-700">
-                                {summary.pending_proposals}
-                            </span>
-                        </Link>
-                        <span className="pb-3 text-slate-400">
-                            Finalisasi Konversi
-                        </span>
-                        <Link href="/admin/nilai" className="pb-3 text-slate-500">
-                            Rilis Nilai Akhir
-                        </Link>
-                    </nav>
                     <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                         {cards.map(([Icon, label, value, color]) => (
                             <div
@@ -147,7 +125,7 @@ export default function AdminDashboard({
                     </div>
                 </div>
             </main>
-        </>
+        </AdminShell>
     );
 }
 function Badge({ value }: { value: string }) {

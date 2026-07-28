@@ -83,9 +83,14 @@ Route::middleware(['auth', 'verified', 'role:admin_prodi'])->prefix('admin')->na
     Route::get('/proposals/{proposal}/cv', [AdminProposalController::class, 'downloadCv'])->name('proposals.cv');
     Route::post('/proposals/{proposal}/review', [AdminProposalController::class, 'review'])->name('proposals.review');
     Route::get('/nilai', [GradeReleaseController::class, 'index'])->name('grades.index');
+    Route::get('/nilai/{internship}/export', [GradeReleaseController::class, 'export'])->name('grades.export');
     Route::post('/nilai/{internship}/rilis', [GradeReleaseController::class, 'store'])->name('grades.store');
 });
-Route::get('/kaprodi', KaprodiDashboardController::class)->middleware(['auth', 'verified', 'role:kaprodi'])->name('kaprodi.dashboard');
+Route::middleware(['auth', 'verified', 'role:kaprodi'])->prefix('kaprodi')->name('kaprodi.')->group(function () {
+    Route::get('/', [KaprodiDashboardController::class, 'index'])->name('dashboard');
+    Route::get('/mahasiswa', [KaprodiDashboardController::class, 'students'])->name('students');
+    Route::get('/mitra', [KaprodiDashboardController::class, 'partnersPage'])->name('partners');
+});
 
 Route::get('/dashboard', function () {
     return Inertia::render('Dashboard');
