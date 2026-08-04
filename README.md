@@ -205,15 +205,4 @@ Nilai akhir = (rata-rata CPMK Mitra × 70%) + (rata-rata CPMK DPL × 30%)
 
 CPMK hanya menjadi parameter penilaian. Output final Admin Prodi berisi kode/nama MK, SKS, CPMK, objective, durasi, nilai Mitra, nilai DPL, nilai angka, dan nilai huruf.
 
-## Security
 
-Jangan commit:
-
-- `.env` dan credential provider
-- `vendor/` dan `node_modules/`
-- `public/build/`
-- database SQLite lokal
-- file upload/runtime storage
-- binary/tool lokal
-
-`.gitignore` sudah mencakup item tersebut. Gunakan credential baru untuk deployment; jangan menyalin secret lokal ke repository.
