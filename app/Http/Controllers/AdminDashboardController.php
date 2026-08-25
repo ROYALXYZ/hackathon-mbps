@@ -11,7 +11,7 @@ class AdminDashboardController extends Controller
 {
     public function __invoke(): Response
     {
-        return Inertia::render('AdminDashboard', [
+        return Inertia::render('AdminProdi/Dashboard', [
             'summary' => ['internships' => Internship::count(), 'approved' => Internship::where('fik_status', 'approved')->count(), 'pending_proposals' => Proposal::where('status', 'submitted')->count()],
             'internships' => Internship::with('proposal')->latest()->get(),
         ]);

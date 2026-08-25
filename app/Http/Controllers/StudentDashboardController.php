@@ -18,11 +18,11 @@ class StudentDashboardController extends Controller
         $workflowForms = WorkflowForm::where('internship_id', $internship->id)->pluck('status', 'form_key');
         $fikStatuses = collect(['pengantar', 'dpl', 'terima-kasih'])->mapWithKeys(fn ($phase) => [$phase => $internship->workflowEvents()->where('phase', $phase)->latest('id')->value('status')]);
 
-        return Inertia::render('StudentDashboard', ['internship' => $internship, 'release' => $release, 'proposal' => $internship->proposal, 'fikStatuses' => $fikStatuses, 'workflowForms' => $workflowForms]);
+        return Inertia::render('Mahasiswa/Dashboard', ['internship' => $internship, 'release' => $release, 'proposal' => $internship->proposal, 'fikStatuses' => $fikStatuses, 'workflowForms' => $workflowForms]);
     }
 
     public function profile(Request $request): Response
     {
-        return Inertia::render('StudentProfile', ['internship' => Internship::findOrFail($request->session()->get('student_internship_id'))]);
+        return Inertia::render('Mahasiswa/Profil', ['internship' => Internship::findOrFail($request->session()->get('student_internship_id'))]);
     }
 }

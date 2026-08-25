@@ -15,7 +15,7 @@ class ProposalController extends Controller
         $internship = Internship::findOrFail($request->session()->get('student_internship_id'));
         $current = Proposal::where('internship_id', $internship->id)->first();
         abort_if(in_array($current?->status, ['submitted', 'approved', 'rejected'], true), 409, 'Proposal tidak dapat diubah pada status ini.');
-        return inertia('ProposalForm', ['internship' => $internship, 'proposal' => $internship->proposal, 'courses' => \App\Models\Course::with('outcomes')->orderBy('code')->get()]);
+        return inertia('Mahasiswa/Proposal/Form', ['internship' => $internship, 'proposal' => $internship->proposal, 'courses' => \App\Models\Course::with('outcomes')->orderBy('code')->get()]);
     }
 
     public function store(Request $request): RedirectResponse

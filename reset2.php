@@ -1,0 +1,1 @@
+$i = App\Models\Internship::find(1); if($i) { $i->proposal()->delete(); $i->conversionProposal()->delete(); App\Models\WorkflowForm::where('internship_id', 1)->delete(); $i->workflowEvents()->where('phase', '!=', 'pengajuan_id')->delete(); echo "Reset OK"; }
