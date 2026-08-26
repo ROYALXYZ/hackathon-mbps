@@ -4,7 +4,7 @@ import StudentShell from '@/Layouts/StudentShell.vue';
 import { formatDate, formatDateRange } from '@/utils/format';
 import { computed } from 'vue';
 import { Head, Link } from '@inertiajs/vue3';
-import { ArrowRight, CheckCircle2, Clock3 } from 'lucide-vue-next';
+import { CheckCircle2, Clock3 } from 'lucide-vue-next';
 
 interface Grade {
     course_code: string;
@@ -129,7 +129,12 @@ const coverLetterProgressText = computed(() =>
                         </span>
                     </div>
                     <div class="grid grid-cols-4 gap-4 lg:grid-cols-8">
-                        <div v-for="(step, index) in ONBOARDING_STEPS" :key="step" class="text-center">
+                        <Link
+                            v-for="(step, index) in ONBOARDING_STEPS"
+                            :key="step"
+                            :href="`/mahasiswa/onboarding?stage=${index}`"
+                            class="text-center"
+                        >
                             <span
                                 class="mx-auto grid h-8 w-8 place-items-center rounded-full text-xs font-bold"
                                 :class="
@@ -141,18 +146,12 @@ const coverLetterProgressText = computed(() =>
                                 {{ stepCompletionStates[index] ? '✓' : index + 1 }}
                             </span>
                             <p class="mt-2 text-[10px] text-slate-600">{{ step }}</p>
-                        </div>
+                        </Link>
                     </div>
                     <p class="mt-5 text-xs text-slate-500">
                         {{ proposalProgressText }}
                         {{ coverLetterProgressText }}
                     </p>
-                    <Link
-                        href="/mahasiswa/onboarding"
-                        class="mt-3 inline-flex items-center gap-2 text-xs font-bold text-violet-700"
-                    >
-                        Buka detail onboarding <ArrowRight :size="13" />
-                    </Link>
                 </section>
 
                 <section class="rounded-2xl border border-[#702B8C]/10 bg-white p-5">
