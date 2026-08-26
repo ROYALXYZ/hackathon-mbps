@@ -2,14 +2,21 @@
 import CanvasDots from '@/Components/CanvasDots.vue';
 import { Head, Link, useForm } from '@inertiajs/vue3';
 import { ArrowLeft } from 'lucide-vue-next';
+import { ref } from 'vue';
 
 const REGISTRATION_URL =
     'https://docs.google.com/forms/d/e/1FAIpQLSdYrZkBFmIvKtDYpFpfJOrDUziBsuzo3TAG5bgoJk-oiGRugQ/viewform';
 
-const form = useForm({ nim: '31.11.0001', id_magang: 'FIK0000011' });
+const usePassword = ref(false);
+
+const form = useForm({ nim: '31.11.0001', id_magang: 'FIK0000011', password: '' });
 
 function login(): void {
-    form.post('/masuk/mahasiswa');
+    if (!usePassword.value) {
+        form.transform((data) => ({ nim: data.nim, id_magang: data.id_magang })).post('/masuk/mahasiswa');
+    } else {
+        form.transform((data) => ({ nim: data.nim, password: data.password })).post('/masuk/mahasiswa');
+    }
 }
 </script>
 
@@ -60,12 +67,23 @@ function login(): void {
                         <input v-model="form.nim" class="mt-2 w-full rounded-xl border p-3" />
                     </label>
 
-                    <label class="mt-4 block text-sm font-semibold">
-                        ID Magang
-                        <input v-model="form.id_magang" class="mt-2 w-full rounded-xl border p-3" />
-                    </label>
+                    <template v-if="!usePassword">
+                        <label class="mt-4 block text-sm font-semibold">
+                            ID Magang
+                            <input v-model="form.id_magang" class="mt-2 w-full rounded-xl border p-3" />
+                        </label>
+                    </template>
 
-                    <p v-if="form.errors.nim" class="mt-3 text-sm text-red-600">{{ form.errors.nim }}</p>
+                    <template v-else>
+                        <label class="mt-4 block text-sm font-semibold">
+                            Password
+                            <input v-model="form.password" type="password" class="mt-2 w-full rounded-xl border p-3" placeholder="Masukkan password" />
+                        </label>
+                    </template>
+
+                    <p v-if="form.errors.nim || form.errors.password" class="mt-3 text-sm text-red-600">
+                        {{ form.errors.nim || form.errors.password }}
+                    </p>
 
                     <button
                         type="submit"
@@ -74,6 +92,16 @@ function login(): void {
                     >
                         Masuk sebagai Mahasiswa
                     </button>
+
+                    <div class="mt-4 text-center">
+                        <button
+                            type="button"
+                            class="text-sm font-medium text-violet-700 hover:underline"
+                            @click="usePassword = !usePassword"
+                        >
+                            {{ usePassword ? 'Gunakan ID Magang' : 'Sudah aktivasi? Login dengan password' }}
+                        </button>
+                    </div>
 
                     <div class="mt-5 space-y-2 text-center text-sm">
                         <p class="text-slate-500">
