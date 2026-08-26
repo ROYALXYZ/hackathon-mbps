@@ -16,14 +16,14 @@ class AdminProposalController extends Controller
 {
     public function index(): Response
     {
-        return Inertia::render('AdminProposalQueue', [
+        return Inertia::render('AdminProdi/Proposal/Antrean', [
             'proposals' => Proposal::with('internship')->whereIn('status', ['submitted', 'revision'])->latest('submitted_at')->get(),
         ]);
     }
 
     public function show(Proposal $proposal): Response
     {
-        return Inertia::render('AdminProposalReview', ['proposal' => $proposal->load('internship')]);
+        return Inertia::render('AdminProdi/Proposal/Review', ['proposal' => $proposal->load('internship')]);
     }
 
     public function review(Request $request, Proposal $proposal): RedirectResponse

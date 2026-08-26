@@ -12,7 +12,7 @@ class StudentAuthController extends Controller
 {
     public function create(): Response
     {
-        return Inertia::render('StudentLogin');
+        return Inertia::render('Mahasiswa/Login');
     }
 
     public function store(Request $request): RedirectResponse

@@ -16,9 +16,9 @@ class KaprodiDashboardTest extends TestCase
         $kaprodi = User::factory()->create(['role' => 'kaprodi', 'email_verified_at' => now()]);
         Internship::create(['id_magang' => 'FIK1', 'nim' => '31.1', 'student_name' => 'MHS', 'student_email' => 'm@test.test', 'study_program' => 'IF', 'company_name' => 'PT Mitra', 'fik_status' => 'approved']);
 
-        $this->actingAs($kaprodi)->get('/kaprodi')->assertInertia(fn ($page) => $page->component('KaprodiDashboard')->where('summary.students', 1)->where('topPartners.0.name', 'PT Mitra'));
-        $this->actingAs($kaprodi)->get('/kaprodi/mahasiswa')->assertInertia(fn ($page) => $page->component('KaprodiStudents')->where('students.0.name', 'MHS'));
-        $this->actingAs($kaprodi)->get('/kaprodi/mitra')->assertInertia(fn ($page) => $page->component('KaprodiPartners')->where('partners.0.students', 1));
+        $this->actingAs($kaprodi)->get('/kaprodi')->assertInertia(fn ($page) => $page->component('Kaprodi/Dashboard')->where('summary.students', 1)->where('topPartners.0.name', 'PT Mitra'));
+        $this->actingAs($kaprodi)->get('/kaprodi/mahasiswa')->assertInertia(fn ($page) => $page->component('Kaprodi/Monitoring/Mahasiswa')->where('students.0.name', 'MHS'));
+        $this->actingAs($kaprodi)->get('/kaprodi/mitra')->assertInertia(fn ($page) => $page->component('Kaprodi/Monitoring/Mitra')->where('partners.0.students', 1));
     }
 
     public function test_admin_prodi_cannot_open_kaprodi_sections(): void
