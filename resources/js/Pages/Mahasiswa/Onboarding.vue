@@ -136,14 +136,14 @@ function resetProgress(): void {
                     <div class="mt-8 space-y-4">
                         <article
                             v-for="step in activeGroup.steps"
-                            :key="step.number"
+                            :key="step.title"
                             class="rounded-2xl border border-emerald-100 bg-white p-5"
                         >
                             <div class="flex gap-4">
                                 <StepStatusIcon :state="step.state" />
                                 <div class="flex-1">
                                     <div class="flex items-start justify-between gap-3">
-                                        <h3 class="font-bold">{{ step.number }}. {{ step.title }}</h3>
+                                        <h3 class="font-bold">{{ step.title }}</h3>
                                         <StepStateBadge :state="step.state" />
                                     </div>
                                     <p class="mt-1 text-sm leading-6 text-slate-600">{{ step.description }}</p>

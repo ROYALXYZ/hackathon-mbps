@@ -3,7 +3,6 @@ import type { Internship } from '@/types';
 export type StepState = 'done' | 'active' | 'audit' | 'revision';
 
 export interface OnboardingStep {
-    number: string;
     title: string;
     description: string;
     href?: string;
@@ -50,7 +49,6 @@ function pruneDetail(rows: Array<[string, string | undefined]>): Array<[string, 
 function buildIdentitySteps(internship: OnboardingContext['internship']): OnboardingStep[] {
     return [
         {
-            number: '1',
             title: 'Buat ID (FIK)',
             description: 'Selesai. Diverifikasi FIK.',
             state: 'done',
@@ -60,7 +58,6 @@ function buildIdentitySteps(internship: OnboardingContext['internship']): Onboar
             ]),
         },
         {
-            number: '2',
             title: 'Dapat ID',
             description: `Selesai. ID Magang: ${internship.id_magang}`,
             state: 'done',
@@ -94,7 +91,6 @@ function buildProposalSteps(
 
     return [
         {
-            number: '3–4',
             title: 'Buat & Mengajukan Proposal',
             description: canEdit
                 ? 'Mahasiswa · isi dan kirim proposal 2 halaman.'
@@ -112,7 +108,6 @@ function buildProposalSteps(
                 : undefined,
         },
         {
-            number: '5',
             title: 'Review Proposal',
             description: 'Admin Prodi · audit dokumen.',
             state: status === 'approved' ? 'done' : 'audit',
@@ -125,7 +120,6 @@ function buildProposalSteps(
                     : undefined,
         },
         {
-            number: '6',
             title: 'Revisi / ACC',
             description:
                 status === 'approved'
@@ -149,7 +143,6 @@ function buildCoverLetterSteps(
 
     return [
         {
-            number: '7',
             title: 'Mengajukan Surat Pengantar',
             description: `Mahasiswa · status FIK: ${coverLetterStatus}`,
             href: FIK_FORM_PATHS.pengantar,
@@ -164,7 +157,6 @@ function buildCoverLetterSteps(
                 : undefined,
         },
         {
-            number: '8',
             title: 'Respon Mitra',
             description: sentToPartner
                 ? 'Surat balasan Mitra telah diterima.'
@@ -182,7 +174,6 @@ function buildSupervisorSteps(internship: OnboardingContext['internship'], conte
 
     return [
         {
-            number: '9',
             title: 'Mengajukan Dospem',
             description: `Mahasiswa · status FIK: ${supervisorStatus}`,
             href: supervisorStatus === 'Belum diajukan' ? FIK_FORM_PATHS.dpl : undefined,
@@ -190,7 +181,6 @@ function buildSupervisorSteps(internship: OnboardingContext['internship'], conte
             state: assigned ? 'done' : supervisorStatus === 'Belum diajukan' ? 'active' : 'audit',
         },
         {
-            number: '10',
             title: 'Pemberitahuan Dosen',
             description:
                 assigned
@@ -220,7 +210,6 @@ function buildInternshipPlanSteps(context: OnboardingContext): OnboardingStep[] 
 
     return [
         {
-            number: '11',
             title: 'Mengajukan Rencana Magang (BIMA)',
             description:
                 status === 'revision'
@@ -239,7 +228,6 @@ function buildInternshipPlanSteps(context: OnboardingContext): OnboardingStep[] 
                       : 'active',
         },
         {
-            number: '12',
             title: 'Review Ajuan (DPL)',
             description: decided
                 ? 'Review DPL selesai.'
@@ -249,7 +237,6 @@ function buildInternshipPlanSteps(context: OnboardingContext): OnboardingStep[] 
             state: decided ? 'done' : status === 'submitted' ? 'active' : 'audit',
         },
         {
-            number: '13',
             title: 'Revisi / ACC',
             description:
                 status === 'approved'
@@ -272,20 +259,17 @@ function buildInternshipProcessSteps(context: OnboardingContext): OnboardingStep
 
     return [
         {
-            number: '14',
             title: 'Magang',
             description: 'Mahasiswa · proses berjalan sampai periode magang selesai.',
             state: 'active',
         },
         {
-            number: '15',
             title: 'Logbook (SEMAR)',
             description: 'Mahasiswa · logbook tetap dapat diakses dan diperbarui selama magang.',
             href: '/mahasiswa/form/logbook',
             state: 'active',
         },
         {
-            number: '16',
             title: 'Penilaian Mitra',
             description:
                 partnerAssessmentStatus === 'completed'
@@ -324,14 +308,12 @@ function buildReportSteps(context: OnboardingContext): OnboardingStep[] {
 
     return [
         {
-            number: '17',
             title: 'Laporan Magang',
             description: 'Mahasiswa · laporan dan bukti. Dapat diedit kapan saja.',
             href: '/mahasiswa/laporan',
             state: 'active',
         },
         {
-            number: '18',
             title: 'Surat Ucapan Terima Kasih',
             description: describeThanksProgress(thanksStatus),
             href: receivedByPartner ? undefined : FIK_FORM_PATHS.thankYou,
@@ -358,7 +340,6 @@ function buildClaimSteps(context: OnboardingContext): OnboardingStep[] {
 
     return [
         {
-            number: '19',
             title: 'Melengkapi Dokumen Klaim',
             description: documentsSubmitted
                 ? 'Dokumen klaim sudah lengkap.'
@@ -367,7 +348,6 @@ function buildClaimSteps(context: OnboardingContext): OnboardingStep[] {
             state: documentsSubmitted ? 'done' : 'active',
         },
         {
-            number: '20',
             title: 'Klaim Nilai & Review DPL (BIMA)',
             description: describeClaimProgress(claimStatus, documentsSubmitted),
             href: documentsSubmitted ? '/mahasiswa/form/klaim-nilai' : undefined,
@@ -381,7 +361,6 @@ function buildClaimSteps(context: OnboardingContext): OnboardingStep[] {
                         : undefined,
         },
         {
-            number: '21',
             title: 'Rilis Nilai',
             description: 'Admin Prodi · rilis.',
         },
