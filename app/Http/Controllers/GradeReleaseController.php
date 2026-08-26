@@ -13,7 +13,7 @@ class GradeReleaseController extends Controller
     {
         $students = Internship::with('conversionProposal.items.course.outcomes')->get()->map(fn ($i) => ['id' => $i->id, 'student_name' => $i->student_name, 'nim' => $i->nim, 'id_magang' => $i->id_magang, 'grades' => $this->grades($i), 'release' => WorkflowForm::where(['internship_id' => $i->id, 'form_key' => 'rilis-nilai'])->first()])->filter(fn ($s) => count($s['grades']))->values();
 
-        return inertia('AdminGradeRelease', compact('students'));
+        return inertia('AdminProdi/Nilai/Rilis', compact('students'));
     }
 
     public function store(Request $request, Internship $internship)

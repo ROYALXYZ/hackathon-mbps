@@ -9,7 +9,7 @@ RAMA adalah prototipe workflow magang dan konversi nilai berbasis OBE:
 - PHP `8.2+`
 - Laravel `12`
 - SQLite (default lokal) atau PostgreSQL/MySQL
-- Inertia Laravel `2` + React `18` + TypeScript
+- Inertia Laravel `2` + Vue `3` + TypeScript
 - Vite `7` + Tailwind CSS `3`
 - Composer `2.x`
 - Node.js `20+` dan npm

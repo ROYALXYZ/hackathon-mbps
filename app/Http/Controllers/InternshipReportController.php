@@ -15,7 +15,7 @@ class InternshipReportController extends Controller
     {
         $internship = $this->internship($request);
 
-        return inertia('InternshipReport', ['internship' => $internship, 'report' => $this->report($internship), 'reused' => $this->reused($internship)]);
+        return inertia('Mahasiswa/Laporan/Form', ['internship' => $internship, 'report' => $this->report($internship), 'reused' => $this->reused($internship)]);
     }
 
     public function store(Request $request)

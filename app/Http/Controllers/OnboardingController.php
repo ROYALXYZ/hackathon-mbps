@@ -43,6 +43,6 @@ class OnboardingController extends Controller
             return [$phase => $labels[$status] ?? ($phase === 'dpl' ? 'Belum diajukan' : 'ID diterima')];
         });
 
-        return Inertia::render('Onboarding', ['internship' => $internship, 'proposal' => $internship->proposal, 'conversionProposal' => $internship->conversionProposal, 'fikStatuses' => $fikStatuses, 'workflowForms' => collect($workflowFormDetails)->mapWithKeys(fn ($form, $key) => [$key => $form['status']]), 'workflowFormDetails' => $workflowFormDetails, 'workflowEvents' => $workflowEvents, 'proposalStatus' => $internship->proposal?->status ?? 'draft']);
+        return Inertia::render('Mahasiswa/Onboarding', ['internship' => $internship, 'proposal' => $internship->proposal, 'conversionProposal' => $internship->conversionProposal, 'fikStatuses' => $fikStatuses, 'workflowForms' => collect($workflowFormDetails)->mapWithKeys(fn ($form, $key) => [$key => $form['status']]), 'workflowFormDetails' => $workflowFormDetails, 'workflowEvents' => $workflowEvents, 'proposalStatus' => $internship->proposal?->status ?? 'draft']);
     }
 }

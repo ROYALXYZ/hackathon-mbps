@@ -19,7 +19,7 @@ class ConversionProposalController extends Controller
             return redirect()->route('student.onboarding')->with('error', 'Usulan Konversi tersedia setelah proposal disetujui Prodi.');
         }
 
-        return inertia('ConversionProposalForm', [
+        return inertia('Mahasiswa/Konversi/Form', [
             'internship' => $internship,
             'courses' => Course::with('outcomes')->orderBy('code')->get(),
             'proposal' => $internship->conversionProposal()->with('items.course.outcomes')->first(),

@@ -12,7 +12,7 @@ class ClaimDocumentsController extends Controller
     {
         $internship=$this->internship($request);
         $form=WorkflowForm::where(['internship_id'=>$internship->id,'form_key'=>'dokumen-klaim'])->first();
-        return inertia('ClaimDocuments',['internship'=>$internship,'form'=>$form,'documents'=>$this->documents($internship)]);
+        return inertia('Mahasiswa/Klaim/Dokumen',['internship'=>$internship,'form'=>$form,'documents'=>$this->documents($internship)]);
     }
 
     public function store(Request $request)

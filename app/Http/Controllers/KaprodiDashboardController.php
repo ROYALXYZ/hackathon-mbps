@@ -15,7 +15,7 @@ class KaprodiDashboardController extends Controller
     {
         $released = WorkflowForm::where(['form_key' => 'rilis-nilai', 'status' => 'released'])->count();
 
-        return Inertia::render('KaprodiDashboard', [
+        return Inertia::render('Kaprodi/Dashboard', [
             'summary' => [
                 'students' => Internship::count(),
                 'fikApproved' => Internship::where('fik_status', 'approved')->count(),
@@ -39,12 +39,12 @@ class KaprodiDashboardController extends Controller
             'gradeStatus' => $releasedIds->contains($internship->id) ? 'released' : 'pending',
         ]);
 
-        return Inertia::render('KaprodiStudents', compact('students'));
+        return Inertia::render('Kaprodi/Monitoring/Mahasiswa', compact('students'));
     }
 
     public function partnersPage(): Response
     {
-        return Inertia::render('KaprodiPartners', ['partners' => $this->partners()->values()]);
+        return Inertia::render('Kaprodi/Monitoring/Mitra', ['partners' => $this->partners()->values()]);
     }
 
     private function partners(): Collection
