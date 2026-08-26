@@ -91,14 +91,12 @@ function cityOf(location: string): string {
             </Link>
             <div class="flex items-center gap-3 text-sm font-medium">
                 <a href="#lowongan">Lowongan</a>
-                <a
-                    :href="APPLICATION_FORM_URL"
-                    target="_blank"
-                    rel="noopener noreferrer"
+                <Link
+                    href="/lacak-pengajuan"
                     class="rounded-full border border-violet-300 px-5 py-2 text-violet-700 transition hover:bg-violet-50"
                 >
-                    Buat ID Magang
-                </a>
+                    Aktivasi Akun
+                </Link>
                 <Link href="/masuk" class="rounded-full bg-violet-800 px-5 py-2 text-white transition hover:bg-violet-900">
                     Masuk
                 </Link>

@@ -16,6 +16,7 @@ use App\Http\Controllers\ProposalController;
 use App\Http\Controllers\ProposalPreviewController;
 use App\Http\Controllers\PublicProposalController;
 use App\Http\Controllers\ReportEvidenceController;
+use App\Http\Controllers\StudentActivationController;
 use App\Http\Controllers\StudentAuthController;
 use App\Http\Controllers\StudentDashboardController;
 use App\Http\Controllers\WorkflowFormController;
@@ -29,10 +30,19 @@ Route::get('/', function () {
 });
 
 Route::get('/lacak-pengajuan', function (Request $request) {
-    $data = $request->validate(['nim' => ['required', 'string', 'max:30']]);
+    $data = $request->validate(['nim' => ['nullable', 'string', 'max:30']]);
+    $nim = filled($data['nim'] ?? null) ? trim($data['nim']) : null;
 
-    return Inertia::render('Tracking', ['nim' => $data['nim'], 'application' => Internship::where('nim', $data['nim'])->first()]);
+    return Inertia::render('Tracking', [
+        'nim' => $nim,
+        'application' => $nim ? Internship::where('nim', $nim)->first() : null,
+        'flash' => ['success' => $request->session()->get('success'), 'error' => $request->session()->get('error')],
+    ]);
 })->name('tracking');
+
+Route::post('/lacak-pengajuan/aktivasi', [StudentActivationController::class, 'send'])->name('student.activation.send');
+Route::get('/aktivasi/{internship}/{token}', [StudentActivationController::class, 'form'])->name('student.activation.form');
+Route::post('/aktivasi/{internship}/{token}', [StudentActivationController::class, 'activate'])->name('student.activation.activate');
 
 Route::get('/masuk', fn () => Inertia::render('LoginChoice'))->name('rama.login');
 Route::get('/masuk/mahasiswa', [StudentAuthController::class, 'create'])->name('student.login');
